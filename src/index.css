@@ -1,29 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Pinyon+Script&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
-  /* Colours from the printed invitation card */
-  --color-maroon: #9B1C47;
-  --color-maroon-dark: #6E0A26;
-  --color-rose: #F3B3C1;
-  --color-rose-light: #FCE4EA;
+  /* Light rose palette */
+  --color-blush: #FFF7F8;
+  --color-petal: #FCEBEF;
+  --color-rose-light: #F8DCE3;
+  --color-rose: #EEB9C6;
+  --color-rose-mid: #D98A9F;
+  --color-rosewood: #B65A75;
+  --color-rosewood-dark: #8A3D56;
+  --color-ink: #5B2C3D;
   --color-gold: #C9A04E;
+  --color-gold-light: #E6CC8F;
   --color-gold-dark: #9E7A32;
-  --color-cream: #FDF3EE;
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-display: "Great Vibes", cursive;
-  --font-arabic: "Amiri", serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-script: "Pinyon Script", "Great Vibes", cursive;
+  --font-sans: "Montserrat", system-ui, sans-serif;
 
-  --animate-sway: sway 5s ease-in-out infinite;
   --animate-twinkle: twinkle 3s ease-in-out infinite;
-  --animate-shimmer: shimmer 4s linear infinite;
+  --animate-shimmer: shimmer 5s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
 
-  @keyframes sway {
-    0%, 100% { transform: rotate(-3deg); }
-    50% { transform: rotate(3deg); }
-  }
   @keyframes twinkle {
     0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
     50% { opacity: 1; transform: scale(1) rotate(45deg); }
@@ -32,11 +32,15 @@
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
   }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
 }
 
 :root {
-  background-color: var(--color-cream);
-  color: var(--color-maroon-dark);
+  background-color: var(--color-blush);
+  color: var(--color-ink);
 }
 
 html, body {
@@ -49,12 +53,11 @@ html, body {
 }
 
 body {
-  /* soft glow + faint gold Islamic star pattern */
   background:
-    radial-gradient(ellipse at top, rgba(255, 250, 246, 0.95) 0%, transparent 60%),
-    radial-gradient(ellipse at bottom right, rgba(249, 220, 226, 0.9) 0%, transparent 55%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C9A04E' stroke-opacity='0.16' stroke-width='1'%3E%3Crect x='24' y='24' width='24' height='24'/%3E%3Crect x='24' y='24' width='24' height='24' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cpath d='M0 0 L12 12 M72 0 L60 12 M0 72 L12 60 M72 72 L60 60'/%3E%3C/g%3E%3C/svg%3E"),
-    #FDF3EE;
+    radial-gradient(ellipse at top, rgba(255, 252, 252, 0.95) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(248, 220, 227, 0.85) 0%, transparent 55%),
+    radial-gradient(ellipse at bottom left, rgba(252, 235, 239, 0.9) 0%, transparent 50%),
+    #FFF7F8;
   background-attachment: fixed;
 }
 
@@ -68,6 +71,13 @@ body {
   animation: var(--animate-shimmer);
 }
 
+.gold-text {
+  background: linear-gradient(180deg, #E2BF6E, #A97E2E);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* Fixed rose borders on wide screens */
 .side-floral {
   position: fixed;
@@ -76,25 +86,30 @@ body {
   width: auto;
   z-index: 3;
   pointer-events: none;
+  opacity: 0.9;
 }
 
 img { max-width: 100%; height: auto; }
 
 /* Card used for each section */
 .invite-card {
-  background: rgba(255, 250, 247, 0.82);
+  background: rgba(255, 251, 251, 0.86);
   border: 1px solid rgba(201, 160, 78, 0.45);
-  box-shadow: 0 18px 50px -20px rgba(110, 10, 38, 0.25);
+  box-shadow: 0 24px 60px -28px rgba(138, 61, 86, 0.35);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
 
-.gold-text {
-  background: linear-gradient(180deg, #E2BF6E, #A97E2E);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Primary rose button */
+.btn-rose {
+  background: linear-gradient(135deg, #C46A84 0%, #A84C67 55%, #8A3D56 100%);
+  color: #fff;
+  border: 1px solid rgba(230, 204, 143, 0.7);
+  box-shadow: 0 10px 24px -12px rgba(138, 61, 86, 0.7);
+  transition: filter 0.2s, transform 0.2s;
 }
+.btn-rose:hover { filter: brightness(1.07); }
+.btn-rose:active { transform: scale(0.98); }
 
 /* Falling petals */
 .petals span {
@@ -103,7 +118,7 @@ img { max-width: 100%; height: auto; }
   width: 10px;
   height: 14px;
   border-radius: 60% 0 60% 0;
-  opacity: 0.55;
+  opacity: 0.5;
   animation-name: petal-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -115,10 +130,10 @@ img { max-width: 100%; height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .petals { display: none; }
-  .animate-sway, .animate-twinkle, .gold-shimmer { animation: none; }
+  .animate-twinkle, .animate-float, .gold-shimmer { animation: none; }
 }
 
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-track { background: var(--color-blush); }
 ::-webkit-scrollbar-thumb { background: var(--color-rose); border-radius: 20px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-maroon); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-rosewood); }

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Copy, Link as LinkIcon, MessageCircle, ExternalLink, ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import { WEDDING, PREFIXES, type Prefix, getDisplayName } from '../config';
-import { GoldDivider } from './Florals';
+import { GoldDivider, Logo } from './Florals';
 
 interface Generated {
   prefix: Prefix;
@@ -50,7 +50,7 @@ async function copyText(text: string) {
 }
 
 const fieldCls =
-  'w-full rounded-xl border border-gold/50 bg-white px-4 py-3 font-serif text-lg text-maroon-dark focus:outline-none focus:border-maroon focus:ring-2 focus:ring-rose/60';
+  'w-full rounded-xl border border-gold/50 bg-white px-4 py-3 font-serif text-lg text-ink focus:outline-none focus:border-rosewood focus:ring-2 focus:ring-rose/60';
 const labelCls = 'block mb-2 font-sans text-[11px] font-semibold tracking-[0.2em] uppercase text-gold-dark';
 
 export const Admin: React.FC = () => {
@@ -88,13 +88,14 @@ export const Admin: React.FC = () => {
   return (
     <div className="min-h-screen px-4 py-10 sm:py-14">
       <div className="max-w-2xl mx-auto">
-        <a href="/" className="inline-flex items-center gap-2 font-sans text-xs tracking-[0.15em] uppercase text-maroon hover:underline">
+        <a href="/" className="inline-flex items-center gap-2 font-sans text-xs tracking-[0.15em] uppercase text-rosewood hover:underline">
           <ArrowLeft className="w-4 h-4" /> View invitation
         </a>
 
         <header className="text-center mt-6 mb-8">
+          <Logo className="w-20 mx-auto mb-3" />
           <span className="font-sans text-[11px] tracking-[0.4em] uppercase text-gold-dark">Admin · Link Generator</span>
-          <h1 className="font-display text-5xl sm:text-6xl text-maroon mt-2">
+          <h1 className="font-display text-5xl sm:text-6xl text-rosewood mt-2">
             {WEDDING.groomName} &amp; {WEDDING.brideName}
           </h1>
           <GoldDivider className="mx-auto mt-3" />
@@ -118,14 +119,14 @@ export const Admin: React.FC = () => {
           </div>
 
           {name.trim() && (
-            <p className="font-serif text-maroon">
+            <p className="font-serif text-rosewood">
               Display name: <strong>{getDisplayName(prefix, name)}</strong>
-              {prefix === 'Dear' && <span className="text-maroon/60 italic"> (“Dear” is used in the greeting only)</span>}
+              {prefix === 'Dear' && <span className="text-ink/60 italic"> (“Dear” is used in the greeting only)</span>}
             </p>
           )}
 
           <button type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-maroon py-4 text-white font-sans text-xs font-semibold tracking-[0.3em] uppercase hover:bg-maroon-dark transition-colors">
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full btn-rose py-4 font-sans text-xs font-semibold tracking-[0.3em] uppercase">
             <LinkIcon className="w-4 h-4" /> Generate Link
           </button>
         </form>
@@ -133,13 +134,13 @@ export const Admin: React.FC = () => {
         {/* Result */}
         <section className="invite-card rounded-3xl p-6 sm:p-8 mt-6 space-y-5">
           {!generated ? (
-            <p className="text-center font-serif italic text-maroon/60 py-6">
+            <p className="text-center font-serif italic text-ink/60 py-6">
               Choose a prefix, enter the guest name and click <strong>Generate Link</strong>.
             </p>
           ) : (
             <>
               {isStale && (
-                <p className="rounded-xl bg-rose-light border border-rose px-4 py-2 font-sans text-xs text-maroon">
+                <p className="rounded-xl bg-petal border border-rose px-4 py-2 font-sans text-xs text-rosewood">
                   Details changed — click <strong>Generate Link</strong> again to update.
                 </p>
               )}
@@ -147,8 +148,8 @@ export const Admin: React.FC = () => {
               <div>
                 <span className={labelCls}>Generated Link</span>
                 <div className="flex items-center gap-2 rounded-xl border border-gold/50 bg-white px-4 py-3">
-                  <code className="flex-1 break-all text-sm text-maroon-dark">{generated.link}</code>
-                  <a href={generated.link} target="_blank" rel="noreferrer" title="Open link" className="text-maroon shrink-0">
+                  <code className="flex-1 break-all text-sm text-ink">{generated.link}</code>
+                  <a href={generated.link} target="_blank" rel="noreferrer" title="Open link" className="text-rosewood shrink-0">
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 </div>
@@ -156,15 +157,15 @@ export const Admin: React.FC = () => {
 
               <div>
                 <span className={labelCls}>Greeting</span>
-                <p className="font-serif text-2xl text-maroon">Dear {generated.displayName} ❤️</p>
-                <p className="font-serif italic text-maroon/80 mt-1">
+                <p className="font-serif text-2xl text-rosewood">Dear {generated.displayName} ❤️</p>
+                <p className="font-serif italic text-ink/80 mt-1">
                   On the invitation: “We cordially invite <strong>{generated.displayName}</strong> to celebrate our special day with us.”
                 </p>
               </div>
 
               <div>
                 <span className={labelCls}>Full Message Preview</span>
-                <pre className="whitespace-pre-wrap rounded-xl border border-gold/40 bg-white/80 p-4 font-sans text-sm leading-relaxed text-maroon-dark">
+                <pre className="whitespace-pre-wrap rounded-xl border border-gold/40 bg-white/80 p-4 font-sans text-sm leading-relaxed text-ink">
                   {message}
                 </pre>
               </div>
@@ -173,11 +174,11 @@ export const Admin: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row gap-3">
             <button type="button" disabled={!canCopy} onClick={() => handleCopy(generated!.link, 'Link copied!')}
-              className={`${btn} border border-maroon text-maroon hover:bg-maroon hover:text-white`}>
+              className={`${btn} border border-rosewood text-rosewood hover:bg-rosewood hover:text-white`}>
               <Copy className="w-4 h-4" /> Copy Link Only
             </button>
             <button type="button" disabled={!canCopy} onClick={() => handleCopy(message, 'Message copied!')}
-              className={`${btn} bg-maroon text-white hover:bg-maroon-dark`}>
+              className={`${btn} btn-rose`}>
               <Copy className="w-4 h-4" /> Copy Full Message
             </button>
           </div>

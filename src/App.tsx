@@ -21,6 +21,7 @@ export default function App() {
     `${params.get('title') || ''} ${params.get('name') || ''}`.trim();
 
   const ensureAudio = useCallback(() => {
+    if (!WEDDING.musicUrl) return null;
     if (!audioRef.current) {
       audioRef.current = new Audio(WEDDING.musicUrl);
       audioRef.current.loop = true;
@@ -33,7 +34,7 @@ export default function App() {
 
   const handleOpen = useCallback(() => {
     ensureAudio()
-      .play()
+      ?.play()
       .then(() => setIsMusicPlaying(true))
       .catch(() => setIsMusicPlaying(false));
     window.scrollTo(0, 0);
@@ -42,6 +43,7 @@ export default function App() {
 
   const toggleMusic = useCallback(() => {
     const audio = ensureAudio();
+    if (!audio) return;
     if (isMusicPlaying) audio.pause();
     else audio.play().catch(console.error);
     setIsMusicPlaying((p) => !p);

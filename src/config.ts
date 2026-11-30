@@ -3,38 +3,55 @@
  * Change details here and the whole site + admin page update.
  */
 export const WEDDING = {
-  groomName: 'Samri',
-  brideName: 'Ishadha',
+  brideName: 'Hirushi',
+  brideFullName: 'Hirushi Liyanage',
+  groomName: 'Yasitha',
+  groomFullName: 'Yasitha De Silva',
 
-  hosts: 'Mr. & Mrs. S.H.M Safeek',
-  groomRelation: 'their beloved Son',
-  brideParents: 'Mr & Mrs. M.N.M Iftikar',
+  brideParents: 'Chamali & Palitha Liyanage',
+  groomParents: 'Badra & U. R. De Silva',
 
-  eventName: 'Waleema Ceremony',
-  quote: 'Two hearts, one path, now one life.',
-  closingLine: 'Your graceful presence will be a blessing for us.',
+  eventName: 'Poruwa Ceremony',
+  eventTime: 'at the auspicious time',
+  blessingLine: 'as they begin a lifetime of love, laughter, and cherished memories together.',
+  closingLine: 'Your presence and blessings would make our day complete.',
 
-  // Sri Lanka time (UTC+05:30)
-  dateISO: '2026-12-21T19:30:00+05:30',
-  dateLabel: '21st December 2026',
-  dayLabel: 'Monday',
-  timeLabel: '7.30 pm onwards',
-  rsvpBy: '14th December 2026',
+  // Sri Lanka time (UTC+05:30). The ceremony is at the auspicious time,
+  // so the countdown runs to the start of the wedding day.
+  dateISO: '2027-03-04T00:00:00+05:30',
+  dayLabel: 'Thursday',
+  dayNumber: '04',
+  daySuffix: 'th',
+  monthLabel: 'March',
+  yearLabel: '2027',
+  dateLabel: '04th March 2027',
+  /** Optional, e.g. '15th February 2027'. Leave empty to hide. */
+  rsvpBy: '',
 
-  venueName: 'Champa Reception Hall',
-  venueCity: 'Galagedara',
-  mapEmbedUrl:
-    'https://maps.google.com/maps?q=Champa+Reception+Hall+Galagedara&hl=en&z=15&output=embed',
-  mapLinkUrl:
-    'https://www.google.com/maps/search/?api=1&query=Champa+Reception+Hall+Galagedara',
+  venueName: 'The Kingsbury',
+  venueCity: 'Colombo · Sri Lanka',
+  mapEmbedUrl: 'https://maps.google.com/maps?q=The+Kingsbury+Hotel+Colombo&hl=en&z=15&output=embed',
+  mapLinkUrl: 'https://www.google.com/maps/search/?api=1&query=The+Kingsbury+Hotel+Colombo',
 
-  invitationCardUrl: '/invitation-card.jpg',
-  musicUrl: '/Wedding Nasheed - Muhammad Al Muqit.mp3',
+  logoUrl: '/logo.png',
+  introVideoUrl: '/gemini_generated_video_aa1fdb85.mp4',
+  /** Optional background music (put an .mp3 in /public and set e.g. '/music.mp3'). Empty = no music button. */
+  musicUrl: '',
 } as const;
 
-/** Google Apps Script Web App URL (RSVP + Wishes → Google Sheet). */
-export const GOOGLE_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbyeVudfDe7_B0qDu3XvW8-iMLQg41mZ4oz-1Dk_8ZJu7cMfaX-pAeQavvqqsjP0VT0/exec';
+/** Google Calendar "add event" link (all-day event on the wedding date). */
+export const CALENDAR_URL =
+  'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+  `&text=${encodeURIComponent(`Wedding of ${WEDDING.brideName} & ${WEDDING.groomName}`)}` +
+  '&dates=20270304/20270305' +
+  `&details=${encodeURIComponent(`${WEDDING.eventName} ${WEDDING.eventTime}`)}` +
+  `&location=${encodeURIComponent(`${WEDDING.venueName}, Colombo, Sri Lanka`)}`;
+
+/**
+ * Google Apps Script Web App URL (RSVP + Wishes → Google Sheet).
+ * Deploy google-apps-script/code.gs (see SETUP.md) and paste the /exec URL here.
+ */
+export const GOOGLE_SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
 
 export const isSheetConfigured = () => GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/');
 
@@ -77,7 +94,7 @@ export function getDisplayName(prefix: Prefix, rawName: string): string {
 
 /** Reads the guest name from the URL path: /{encoded display name} */
 export function getGuestFromPath(pathname: string): string {
-  const raw = pathname.replace(/^\/+|\/+$/g, '').replace(/^waleema\/?/i, '');
+  const raw = pathname.replace(/^\/+|\/+$/g, '');
   if (!raw || raw.toLowerCase() === 'admin') return '';
   let decoded = raw;
   try {

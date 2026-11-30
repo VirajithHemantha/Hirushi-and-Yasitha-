@@ -1,6 +1,6 @@
 # Connect RSVP & Wishes to Google Sheets
 
-Sheet: https://docs.google.com/spreadsheets/d/14obkRbsRUWC5mqdq_tSTaEwvsBScQSd04LL3Gdzp-Vw/edit
+Sheet: https://docs.google.com/spreadsheets/d/14gzB3HVZZsxyHC74Z0V25BtooyIYnLGL6EDhPLn4zpI/edit
 
 1. Open the sheet → **Extensions → Apps Script**.
 2. Delete everything in `Code.gs` and paste the contents of `google-apps-script/code.gs`. Save.
@@ -11,7 +11,7 @@ Sheet: https://docs.google.com/spreadsheets/d/14obkRbsRUWC5mqdq_tSTaEwvsBScQSd04
    - Execute as: **Me**
    - Who has access: **Anyone**
 5. Copy the Web App URL (`https://script.google.com/macros/s/.../exec`).
-6. The URL is hard-coded in `GOOGLE_SCRIPT_URL` in `src/config.ts`. If you create a new deployment, replace it there and push.
+6. Paste it into `GOOGLE_SCRIPT_URL` in `src/config.ts`, then push.
 
 Tabs created:
 
@@ -19,5 +19,7 @@ Tabs created:
 | ------- | ------- |
 | RSVP    | Timestamp, Full Name, Phone, Attendance, No. of Guests, Note, Invited As |
 | Wishes  | Timestamp, Name, Message, Invited As |
+
+Wishes are stored only in the sheet; they are not displayed on the website.
 
 If you edit the script later: **Deploy → Manage deployments → Edit → Version: New version**, so the URL stays the same.

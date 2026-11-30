@@ -2,27 +2,30 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Loader2, Heart } from 'lucide-react';
 import { toast } from 'sonner';
-import { GoldDivider, OrnateCard, SectionTitle } from './Florals';
+import { OrnateCard, SectionTitle } from './Florals';
 import { WEDDING, sendToSheet } from '../config';
 
 interface RSVPFormProps {
   inviteeName?: string;
 }
 
-const inputCls =
-  'w-full bg-white/70 rounded-xl border border-gold/50 px-4 py-3 text-maroon-dark font-serif text-lg focus:outline-none focus:border-maroon focus:ring-2 focus:ring-rose/60 placeholder:text-maroon/40 placeholder:italic';
-const labelCls = 'font-sans text-[10px] sm:text-xs tracking-[0.2em] uppercase text-gold-dark';
+export const inputCls =
+  'w-full bg-white/75 rounded-xl border border-gold/50 px-4 py-3 text-ink font-serif text-lg focus:outline-none focus:border-rosewood focus:ring-2 focus:ring-rose/60 placeholder:text-ink/35 placeholder:italic';
+export const labelCls = 'font-sans text-[10px] sm:text-xs tracking-[0.2em] uppercase text-gold-dark';
+
+const ACCEPT = 'Joyfully Accept';
+const DECLINE = 'Regretfully Decline';
 
 export const RSVPForm: React.FC<RSVPFormProps> = ({ inviteeName = '' }) => {
   const [form, setForm] = useState({
     name: inviteeName,
     phone: '',
-    attendance: 'Joyfully Accept',
+    attendance: ACCEPT,
     guests: '1',
     message: '',
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
-  const attending = form.attendance === 'Joyfully Accept';
+  const attending = form.attendance === ACCEPT;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,23 +53,24 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ inviteeName = '' }) => {
   return (
     <section className="px-5 py-14 sm:py-20">
       <OrnateCard>
-        <div className="text-center">
-          <SectionTitle title="Kindly Respond" subtitle={`Please confirm by ${WEDDING.rsvpBy}`} />
-        </div>
+        <SectionTitle
+          title="Kindly Respond"
+          subtitle={WEDDING.rsvpBy ? `Please confirm by ${WEDDING.rsvpBy}` : 'We would love to know if you can join us'}
+        />
 
         <AnimatePresence mode="wait">
           {status === 'success' ? (
             <motion.div key="ok" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
               className="text-center py-10">
-              <Heart className="w-8 h-8 mx-auto text-maroon fill-maroon/20" />
-              <h3 className="font-display text-5xl text-maroon mt-3">Jazakallah Khair</h3>
-              <p className="font-serif italic text-lg text-maroon-dark mt-3">
+              <Heart className="w-8 h-8 mx-auto text-rosewood fill-rose/60" />
+              <h3 className="font-display text-5xl text-rosewood mt-3">Thank You</h3>
+              <p className="font-serif italic text-lg text-ink mt-3">
                 {attending
                   ? 'Your response has been received. We look forward to celebrating with you!'
                   : 'Thank you for letting us know. You will be missed!'}
               </p>
               <button onClick={() => setStatus('idle')}
-                className="mt-6 font-sans text-[10px] tracking-[0.2em] uppercase text-maroon border-b border-maroon pb-1">
+                className="mt-6 font-sans text-[10px] tracking-[0.2em] uppercase text-rosewood border-b border-rosewood pb-1">
                 Update Response
               </button>
             </motion.div>
@@ -88,12 +92,13 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ inviteeName = '' }) => {
               <fieldset className="flex flex-col gap-2">
                 <legend className={`${labelCls} mb-2`}>Will you attend?</legend>
                 <div className="grid grid-cols-2 gap-3">
-                  {['Joyfully Accept', 'Regretfully Decline'].map((opt) => (
+                  {[ACCEPT, DECLINE].map((opt) => (
                     <button type="button" key={opt} onClick={() => setForm({ ...form, attendance: opt })}
+                      aria-pressed={form.attendance === opt}
                       className={`rounded-xl border px-3 py-3 font-serif text-base sm:text-lg transition-colors ${
                         form.attendance === opt
-                          ? 'bg-maroon text-white border-maroon'
-                          : 'bg-white/70 text-maroon border-gold/50 hover:border-maroon'
+                          ? 'btn-rose'
+                          : 'bg-white/75 text-rosewood border-gold/50 hover:border-rosewood'
                       }`}>
                       {opt}
                     </button>
@@ -120,7 +125,7 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ inviteeName = '' }) => {
               </label>
 
               <button type="submit" disabled={status === 'loading'}
-                className="mt-2 self-center inline-flex items-center gap-2 rounded-full bg-maroon px-12 py-4 text-white font-sans text-xs tracking-[0.3em] uppercase hover:bg-maroon-dark transition-colors disabled:opacity-60">
+                className="btn-rose mt-2 self-center inline-flex items-center gap-2 rounded-full px-12 py-4 font-sans text-xs tracking-[0.3em] uppercase disabled:opacity-60">
                 {status === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Send RSVP'}
               </button>
             </motion.form>

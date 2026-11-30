@@ -1,25 +1,28 @@
 /**
- * Samri & Ishadha – Waleema Invitation
+ * Hirushi & Yasitha – Wedding Invitation
  * RSVP + Wishes → Google Sheets
  *
- * Sheet: https://docs.google.com/spreadsheets/d/14obkRbsRUWC5mqdq_tSTaEwvsBScQSd04LL3Gdzp-Vw
- * Separate tabs ("RSVP" and "Wishes") and their headers are created automatically.
+ * Sheet: https://docs.google.com/spreadsheets/d/14gzB3HVZZsxyHC74Z0V25BtooyIYnLGL6EDhPLn4zpI
+ * The "RSVP" and "Wishes" tabs and their headers are created automatically.
  */
 
-const SPREADSHEET_ID = '14obkRbsRUWC5mqdq_tSTaEwvsBScQSd04LL3Gdzp-Vw';
+const SPREADSHEET_ID = '14gzB3HVZZsxyHC74Z0V25BtooyIYnLGL6EDhPLn4zpI';
 const TIMEZONE = 'Asia/Colombo';
+const HEADER_BG = '#B65A75'; // rose
+const HEADER_FG = '#FFFFFF';
+const BAND_BG = '#FCEBEF'; // light rose stripe
 
 const SHEETS = {
   RSVP: {
     name: 'RSVP',
     headers: ['Timestamp', 'Full Name', 'Phone', 'Attendance', 'No. of Guests', 'Note', 'Invited As'],
-    widths: [170, 200, 130, 160, 110, 300, 200],
+    widths: [160, 200, 130, 160, 110, 300, 200],
     toRow: (p) => [now_(), p.name, p.phone, p.attendance, Number(p.guests) || 0, p.message, p.invitedAs],
   },
   WISHES: {
     name: 'Wishes',
     headers: ['Timestamp', 'Name', 'Message', 'Invited As'],
-    widths: [170, 200, 450, 200],
+    widths: [160, 200, 460, 200],
     toRow: (p) => [now_(), p.name, p.message, p.invitedAs],
   },
 };
@@ -31,7 +34,7 @@ function doPost(e) {
   try {
     lock.waitLock(10000);
     const payload = parsePayload_(e);
-    // Accepts {sheet:"RSVP"|"WISHES"} (also old style {type:"rsvp"|"wish"})
+    // Accepts {sheet:"RSVP"|"WISHES"} (also {type:"rsvp"|"wish"})
     let key = String(payload.sheet || payload.type || '').toUpperCase();
     if (key === 'WISH') key = 'WISHES';
     const config = SHEETS[key];
@@ -51,7 +54,7 @@ function doPost(e) {
 }
 
 function doGet() {
-  return json_({ ok: true, message: 'Samri & Ishadha invitation endpoint is running.' });
+  return json_({ ok: true, message: 'Hirushi & Yasitha invitation endpoint is running.' });
 }
 
 /** Run once from the editor (optional) to create both tabs immediately. */
@@ -76,12 +79,27 @@ function getSheet_(config) {
     sheet.getRange(1, 1, 1, n)
       .setValues([config.headers])
       .setFontWeight('bold')
-      .setFontColor('#FFFFFF')
-      .setBackground('#9B1C47')
-      .setHorizontalAlignment('center');
+      .setFontColor(HEADER_FG)
+      .setBackground(HEADER_BG)
+      .setHorizontalAlignment('center')
+      .setVerticalAlignment('middle');
+    sheet.setRowHeight(1, 32);
     sheet.setFrozenRows(1);
     config.widths.forEach((w, i) => sheet.setColumnWidth(i + 1, w));
     sheet.getRange(2, 1, sheet.getMaxRows() - 1, n).setWrap(true).setVerticalAlignment('top');
+
+    // Alternating light-rose rows (skip if banding already exists)
+    if (sheet.getBandings().length === 0) {
+      sheet.getRange(1, 1, sheet.getMaxRows(), n)
+        .applyRowBanding(SpreadsheetApp.BandingTheme.PINK, true, false)
+        .setHeaderRowColor(HEADER_BG)
+        .setFirstRowColor('#FFFFFF')
+        .setSecondRowColor(BAND_BG);
+    }
+
+    // Remove the empty default "Sheet1" once our tabs exist
+    const def = ss.getSheetByName('Sheet1');
+    if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
   }
   return sheet;
 }
