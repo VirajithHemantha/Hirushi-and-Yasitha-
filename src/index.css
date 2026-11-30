@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Colours from the printed invitation card */
+  --color-maroon: #9B1C47;
+  --color-maroon-dark: #6E0A26;
+  --color-rose: #F3B3C1;
+  --color-rose-light: #FCE4EA;
+  --color-gold: #C9A04E;
+  --color-gold-dark: #9E7A32;
+  --color-cream: #FDF3EE;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Great Vibes", cursive;
+  --font-arabic: "Amiri", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  background-color: var(--color-cream);
+  color: var(--color-maroon-dark);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  min-height: 100dvh;
+  width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, #FFF8F4 0%, transparent 60%),
+    radial-gradient(ellipse at bottom right, #F9DCE2 0%, transparent 55%),
+    var(--color-cream);
+  background-attachment: fixed;
+}
+
+img { max-width: 100%; height: auto; }
+
+/* Card used for each section */
+.invite-card {
+  background: rgba(255, 250, 247, 0.82);
+  border: 1px solid rgba(201, 160, 78, 0.45);
+  box-shadow: 0 18px 50px -20px rgba(110, 10, 38, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #E2BF6E, #A97E2E);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Falling petals */
+.petals span {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  border-radius: 60% 0 60% 0;
+  opacity: 0.55;
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes petal-fall {
+  0% { transform: translate(0, -20px) rotate(0deg); }
+  50% { transform: translate(40px, 50vh) rotate(180deg); }
+  100% { transform: translate(-20px, 105vh) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .petals { display: none; }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb { background: var(--color-rose); border-radius: 20px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-maroon); }
