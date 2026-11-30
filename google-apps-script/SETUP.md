@@ -11,11 +11,7 @@ Sheet: https://docs.google.com/spreadsheets/d/14obkRbsRUWC5mqdq_tSTaEwvsBScQSd04
    - Execute as: **Me**
    - Who has access: **Anyone**
 5. Copy the Web App URL (`https://script.google.com/macros/s/.../exec`).
-6. Put it in the project, either:
-   - a `.env` file in the project root: `VITE_GOOGLE_APPS_SCRIPT_URL=https://script.google.com/macros/s/.../exec`
-     (on Vercel add the same variable under Project → Settings → Environment Variables), **or**
-   - paste it into `GOOGLE_SCRIPT_URL` in `src/config.ts`.
-7. Restart `npm run dev` / redeploy.
+6. The URL is hard-coded in `GOOGLE_SCRIPT_URL` in `src/config.ts`. If you create a new deployment, replace it there and push.
 
 Tabs created:
 

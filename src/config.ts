@@ -32,13 +32,9 @@ export const WEDDING = {
   musicUrl: '/Wedding Nasheed - Muhammad Al Muqit.mp3',
 } as const;
 
-/**
- * Google Apps Script Web App URL (Deploy > New deployment > Web app).
- * Set VITE_GOOGLE_APPS_SCRIPT_URL in a .env file, or paste the URL below.
- */
-export const GOOGLE_SCRIPT_URL: string =
-  (import.meta.env?.VITE_GOOGLE_APPS_SCRIPT_URL as string | undefined) ||
-  'PASTE_YOUR_WEB_APP_URL_HERE';
+/** Google Apps Script Web App URL (RSVP + Wishes → Google Sheet). */
+export const GOOGLE_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbyeVudfDe7_B0qDu3XvW8-iMLQg41mZ4oz-1Dk_8ZJu7cMfaX-pAeQavvqqsjP0VT0/exec';
 
 export const isSheetConfigured = () => GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/');
 
