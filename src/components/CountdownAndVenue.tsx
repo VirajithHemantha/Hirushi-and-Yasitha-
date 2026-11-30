@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { CalendarDays, Clock, MapPin } from 'lucide-react';
-import { GoldDivider } from './Florals';
+import { GoldDivider, OrnateCard, SectionTitle } from './Florals';
 import { WEDDING } from '../config';
 
 const target = new Date(WEDDING.dateISO).getTime();
@@ -32,15 +32,9 @@ export const CountdownAndVenue: React.FC = () => {
 
   return (
     <section className="px-5 py-14 sm:py-20">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="invite-card max-w-xl mx-auto rounded-3xl px-6 py-12 text-center"
-      >
-        <h2 className="font-display text-5xl sm:text-6xl text-maroon">Save the Date</h2>
-        <GoldDivider className="mx-auto my-5" />
+      <OrnateCard className="text-center">
+        <SectionTitle title="Save the Date" subtitle={WEDDING.eventName} />
+        <div className="h-6" />
 
         {/* Date & time */}
         <div className="grid grid-cols-2 divide-x divide-gold/50">
@@ -107,7 +101,7 @@ export const CountdownAndVenue: React.FC = () => {
             Get Directions
           </a>
         </div>
-      </motion.div>
+      </OrnateCard>
     </section>
   );
 };

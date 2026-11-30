@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Loader2, Heart } from 'lucide-react';
 import { toast } from 'sonner';
-import { GoldDivider } from './Florals';
+import { GoldDivider, OrnateCard, SectionTitle } from './Florals';
 import { WEDDING, sendToSheet } from '../config';
 
 interface RSVPFormProps {
@@ -49,19 +49,9 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ inviteeName = '' }) => {
 
   return (
     <section className="px-5 py-14 sm:py-20">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="invite-card max-w-xl mx-auto rounded-3xl px-6 sm:px-10 py-12"
-      >
+      <OrnateCard>
         <div className="text-center">
-          <h2 className="font-display text-5xl sm:text-6xl text-maroon">Kindly Respond</h2>
-          <GoldDivider className="mx-auto my-4" />
-          <p className="font-sans text-[10px] sm:text-xs tracking-[0.25em] uppercase text-maroon/80">
-            Please confirm by {WEDDING.rsvpBy}
-          </p>
+          <SectionTitle title="Kindly Respond" subtitle={`Please confirm by ${WEDDING.rsvpBy}`} />
         </div>
 
         <AnimatePresence mode="wait">
@@ -136,7 +126,7 @@ export const RSVPForm: React.FC<RSVPFormProps> = ({ inviteeName = '' }) => {
             </motion.form>
           )}
         </AnimatePresence>
-      </motion.div>
+      </OrnateCard>
     </section>
   );
 };
