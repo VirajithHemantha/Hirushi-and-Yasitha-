@@ -51,7 +51,8 @@ export const CALENDAR_URL =
  * Google Apps Script Web App URL (RSVP + Wishes → Google Sheet).
  * Deploy google-apps-script/code.gs (see SETUP.md) and paste the /exec URL here.
  */
-export const GOOGLE_SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+export const GOOGLE_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbzCo5mpABCEXENksSxc0rN-6RzbLnqu4JaHsk3HqgcmN63sODAw8edJvvJvrQ7aagN_hA/exec';
 
 export const isSheetConfigured = () => GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/');
 
