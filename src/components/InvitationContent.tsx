@@ -6,7 +6,7 @@ import { CoupleSection } from './CoupleSection';
 import { CountdownAndVenue } from './CountdownAndVenue';
 import { RSVPForm } from './RSVPForm';
 import { BestWishes } from './BestWishes';
-import { Bouquet, FloralSide, GoldDivider, LogoSeal, Petals, Sparkles } from './Florals';
+import { Bouquet, Butterflies, FloralSide, GoldDivider, LogoSeal, Petals, Sparkles } from './Florals';
 import { WEDDING } from '../config';
 
 interface InvitationContentProps {
@@ -28,9 +28,10 @@ export function InvitationContent({ active, guestName, isMusicPlaying, onToggleM
     >
       <Petals />
 
-      {/* Rose borders down both sides on large screens */}
+      <Butterflies />
+
+      {/* Rose border down the left side on large screens */}
       <FloralSide className="side-floral left-0 hidden xl:block" />
-      <FloralSide flip className="side-floral right-0 hidden xl:block" />
 
       {WEDDING.musicUrl && (
         <button
@@ -77,8 +78,7 @@ export function InvitationContent({ active, guestName, isMusicPlaying, onToggleM
             </a>
           </p>
 
-          <Bouquet className="absolute bottom-0 left-0 w-36 sm:w-60" />
-          <Bouquet flip className="absolute bottom-0 right-0 w-36 sm:w-60" />
+          <Bouquet flip className="absolute bottom-0 right-0 w-24 sm:w-40" />
         </footer>
       </div>
     </motion.main>

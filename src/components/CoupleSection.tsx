@@ -1,15 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { GoldDivider, ArchFinial, Sparkles, LogoSeal, FloralCluster } from './Florals';
+import { GoldDivider, Sparkles, LogoSeal, Butterfly } from './Florals';
 import { WEDDING } from '../config';
 
-const Person: React.FC<{ role: string; name: string; relation: string; parents: string; delay: number }> = ({
-  role,
-  name,
-  relation,
-  parents,
-  delay,
-}) => (
+const Person: React.FC<{ role: string; name: string; delay: number }> = ({ role, name, delay }) => (
   <motion.div
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -17,13 +11,10 @@ const Person: React.FC<{ role: string; name: string; relation: string; parents: 
     transition={{ duration: 1, delay }}
     className="relative"
   >
-    <ArchFinial className="absolute -top-5 left-1/2 -translate-x-1/2 w-12 z-10" />
     <div className="invite-card rounded-t-[999px] rounded-b-3xl px-6 pt-14 pb-9 text-center">
       <span className="font-sans text-[10px] tracking-[0.4em] uppercase gold-shimmer font-semibold">{role}</span>
       <h3 className="font-display text-5xl sm:text-6xl text-rosewood mt-2 leading-tight">{name}</h3>
-      <GoldDivider className="mx-auto my-3 !w-40" />
-      <p className="font-serif italic text-base text-ink/75">{relation}</p>
-      <p className="font-serif font-semibold text-lg text-rosewood-dark mt-1">{parents}</p>
+      <GoldDivider className="mx-auto mt-3 !w-40" />
     </div>
   </motion.div>
 );
@@ -50,21 +41,17 @@ export const CoupleSection: React.FC = () => (
         <Person
           role="The Bride"
           name={WEDDING.brideName}
-          relation="beloved daughter of"
-          parents={WEDDING.brideParents}
           delay={0.1}
         />
 
         <div className="relative flex justify-center">
-          <FloralCluster className="absolute -top-10 w-44 opacity-90 hidden md:block" />
+          <Butterfly className="absolute -top-12 w-12 bf-hover" />
           <LogoSeal className="relative" />
         </div>
 
         <Person
           role="The Groom"
           name={WEDDING.groomName}
-          relation="beloved son of"
-          parents={WEDDING.groomParents}
           delay={0.3}
         />
       </div>

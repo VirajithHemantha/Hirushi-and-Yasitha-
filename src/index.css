@@ -82,7 +82,7 @@ body {
 .side-floral {
   position: fixed;
   top: 0;
-  height: 100vh;
+  height: 75vh;
   width: auto;
   z-index: 3;
   pointer-events: none;
@@ -137,3 +137,34 @@ img { max-width: 100%; height: auto; }
 ::-webkit-scrollbar-track { background: var(--color-blush); }
 ::-webkit-scrollbar-thumb { background: var(--color-rose); border-radius: 20px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-rosewood); }
+
+/* Butterflies */
+.bf-wing {
+  transform-box: fill-box;
+  animation: bf-flap var(--flap, 0.4s) ease-in-out infinite alternate;
+}
+.bf-left { transform-origin: right center; }
+.bf-right { transform-origin: left center; }
+@keyframes bf-flap {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.35); }
+}
+.butterfly-flight {
+  position: absolute;
+  opacity: 0.85;
+  animation-name: bf-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes bf-drift {
+  0%   { transform: translate(0, 0) rotate(-8deg); }
+  25%  { transform: translate(40px, -30px) rotate(10deg); }
+  50%  { transform: translate(90px, 10px) rotate(-4deg); }
+  75%  { transform: translate(35px, 40px) rotate(12deg); }
+  100% { transform: translate(0, 0) rotate(-8deg); }
+}
+.bf-hover { animation: float 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .butterflies { display: none; }
+  .bf-wing, .bf-hover { animation: none; }
+}

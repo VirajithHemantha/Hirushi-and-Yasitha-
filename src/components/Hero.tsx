@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
-import { FloralTop, Bouquet, GoldDivider, ArchFinial, GoldCorner, Sparkles, Logo } from './Florals';
+import { FloralTop, Bouquet, GoldDivider, GoldCorner, Sparkles, Logo, Butterfly } from './Florals';
 import { WEDDING } from '../config';
 
 const fade = (delay: number) => ({
@@ -11,7 +11,7 @@ const fade = (delay: number) => ({
 });
 
 const nameCls =
-  'font-display text-[2.7rem] leading-[1.15] min-[400px]:text-5xl sm:text-7xl text-rosewood drop-shadow-[0_3px_6px_rgba(182,90,117,0.18)]';
+  'font-display text-[2.2rem] leading-[1.15] min-[400px]:text-[2.5rem] sm:text-6xl text-rosewood drop-shadow-[0_3px_6px_rgba(182,90,117,0.18)]';
 const smallItalic = 'font-serif italic text-[15px] sm:text-lg text-ink/80 leading-snug';
 
 export const Hero: React.FC = () => (
@@ -21,27 +21,22 @@ export const Hero: React.FC = () => (
   >
     <Sparkles count={22} />
 
-    {/* Roses */}
+    {/* Roses: top-left and bottom-right only */}
     <motion.div initial={{ opacity: 0, x: -40, y: -40 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 1.4 }}
       className="absolute top-0 left-0 z-20">
-      <FloralTop className="w-32 sm:w-64 lg:w-80" />
-    </motion.div>
-    <motion.div initial={{ opacity: 0, x: 40, y: -40 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 1.4 }}
-      className="absolute top-0 right-0 z-20">
-      <FloralTop flip className="w-32 sm:w-64 lg:w-80" />
-    </motion.div>
-    <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.4, delay: 0.3 }}
-      className="absolute bottom-0 left-0 z-20">
-      <Bouquet className="w-28 sm:w-52 lg:w-64" />
+      <FloralTop className="w-24 sm:w-44 lg:w-56" />
     </motion.div>
     <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.4, delay: 0.3 }}
       className="absolute bottom-0 right-0 z-20">
-      <Bouquet flip className="w-28 sm:w-52 lg:w-64" />
+      <Bouquet flip className="w-20 sm:w-36 lg:w-48" />
     </motion.div>
+
+    {/* Butterflies in the empty corners */}
+    <Butterfly className="absolute top-10 right-8 sm:top-16 sm:right-20 w-9 sm:w-12 z-20 bf-hover" />
+    <Butterfly tone="rose" className="absolute bottom-28 left-6 sm:left-16 w-8 sm:w-10 z-20 bf-hover" />
 
     {/* Arch card */}
     <div className="relative z-10 w-full max-w-xl">
-      <ArchFinial className="absolute -top-6 left-1/2 -translate-x-1/2 w-16 z-10" />
       <div className="invite-card relative rounded-t-[999px] rounded-b-[2rem] px-5 sm:px-12 pt-16 sm:pt-20 pb-12 text-center">
         <div className="absolute inset-2.5 rounded-t-[999px] rounded-b-[1.6rem] border border-gold/50 pointer-events-none" />
         <div className="absolute inset-4 rounded-t-[999px] rounded-b-[1.4rem] border border-gold/25 pointer-events-none" />
@@ -49,7 +44,7 @@ export const Hero: React.FC = () => (
         <GoldCorner className="bottom-3 left-3" rotate={270} />
 
         <motion.div {...fade(0.1)}>
-          <Logo className="w-24 sm:w-28 mx-auto animate-float" />
+          <Logo className="w-28 sm:w-32 mx-auto animate-float" />
         </motion.div>
 
         {/* Hosts */}
@@ -57,7 +52,7 @@ export const Hero: React.FC = () => (
           <p className="font-serif font-semibold text-xl sm:text-2xl text-rosewood-dark tracking-wide">
             {WEDDING.brideParents}
           </p>
-          <p className={`${smallItalic} mt-2`}>
+          <p className={`${smallItalic} font-bold mt-2`}>
             joyfully request the pleasure of your company
             <br className="hidden sm:block" /> at the celebration of the marriage of their beloved daughter
           </p>

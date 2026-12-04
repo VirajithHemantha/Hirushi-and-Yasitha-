@@ -36,14 +36,83 @@ export const FloralSide = decoImg(DECOR.side);
 /** Rose cluster with soft edges, for card corners. */
 export const FloralCluster = decoImg(DECOR.cluster);
 
-/** The couple's HY monogram logo. */
-export const Logo: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <img
-    src={WEDDING.logoUrl}
-    alt={`${WEDDING.brideName} & ${WEDDING.groomName}`}
-    draggable={false}
-    className={`select-none ${className}`}
-  />
+/** The couple's HY monogram: serif H with the script Y overlapping in front. */
+export const Logo: React.FC<{ className?: string }> = ({ className = '' }) => {
+  const id = React.useId().replace(/:/g, '');
+  return (
+    <svg
+      viewBox="0 0 140 110"
+      role="img"
+      aria-label={`${WEDDING.brideName} & ${WEDDING.groomName}`}
+      className={`select-none overflow-visible ${className}`}
+    >
+      <defs>
+        <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#E6CC8F" />
+          <stop offset="0.45" stopColor="#C9A04E" />
+          <stop offset="1" stopColor="#9E7A32" />
+        </linearGradient>
+      </defs>
+      <circle cx="70" cy="55" r="46" fill="none" stroke={`url(#g${id})`} strokeWidth="1" opacity="0.7" />
+      <text
+        x="54" y="82" textAnchor="middle"
+        fontFamily='"Cormorant Garamond", Georgia, serif' fontWeight="600" fontSize="82"
+        fill={`url(#g${id})`}
+      >H</text>
+      <text
+        x="74" y="82" textAnchor="middle"
+        fontFamily='"Pinyon Script", "Great Vibes", cursive' fontSize="90"
+        fill={`url(#g${id})`} stroke="#FFF7F8" strokeWidth="2.5" paintOrder="stroke"
+      >Y</text>
+    </svg>
+  );
+};
+
+/** Small butterfly with flapping wings (no leaves). */
+export const Butterfly: React.FC<{ className?: string; style?: React.CSSProperties; tone?: 'gold' | 'rose' }> = ({
+  className = '',
+  style,
+  tone = 'gold',
+}) => {
+  const [a, b] = tone === 'gold' ? ['#E6CC8F', '#C9A04E'] : ['#F6CAD4', '#D98A9F'];
+  return (
+    <svg viewBox="0 0 40 32" aria-hidden="true" className={`pointer-events-none ${className}`} style={style}>
+      <g className="bf-wing bf-left">
+        <path d="M19 15 C14 2 2 0 3 9 C4 14 10 15 19 16Z" fill={a} stroke={b} strokeWidth="0.8" />
+        <path d="M19 17 C12 18 6 22 9 27 C12 31 17 24 19 18Z" fill={b} opacity="0.85" />
+      </g>
+      <g className="bf-wing bf-right">
+        <path d="M21 15 C26 2 38 0 37 9 C36 14 30 15 21 16Z" fill={a} stroke={b} strokeWidth="0.8" />
+        <path d="M21 17 C28 18 34 22 31 27 C28 31 23 24 21 18Z" fill={b} opacity="0.85" />
+      </g>
+      <ellipse cx="20" cy="17" rx="1.2" ry="7" fill="#8A3D56" />
+      <path d="M20 10 Q17 5 15 4 M20 10 Q23 5 25 4" stroke="#8A3D56" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+};
+
+/** Butterflies drifting across the whole invitation. */
+export const Butterflies: React.FC<{ count?: number }> = ({ count = 7 }) => (
+  <div className="butterflies pointer-events-none fixed inset-0 z-[4] overflow-hidden" aria-hidden="true">
+    {Array.from({ length: count }).map((_, i) => (
+      <div
+        key={i}
+        className="butterfly-flight"
+        style={{
+          left: `${(i * 41 + 8) % 92}%`,
+          top: `${(i * 29 + 12) % 85}%`,
+          animationDelay: `${-i * 3.1}s`,
+          animationDuration: `${16 + (i % 4) * 4}s`,
+        }}
+      >
+        <Butterfly
+          tone={i % 2 ? 'rose' : 'gold'}
+          className="w-6 sm:w-8"
+          style={{ ['--flap' as string]: `${0.35 + (i % 3) * 0.08}s` }}
+        />
+      </div>
+    ))}
+  </div>
 );
 
 /** Gold filigree corner ornament (top-left; rotate for other corners). */
@@ -175,8 +244,8 @@ export const OrnateCard: React.FC<{ children: React.ReactNode; className?: strin
   >
     {florals && (
       <>
-        <FloralCluster className="absolute -top-12 -left-10 w-28 sm:w-36 z-20" />
-        <FloralCluster flip className="absolute -top-12 -right-10 w-28 sm:w-36 z-20" />
+        <FloralCluster className="absolute -top-8 -left-7 w-20 sm:w-24 z-20" />
+        <Butterfly tone="rose" className="absolute -top-5 right-6 w-8 sm:w-10 z-20 bf-hover" />
       </>
     )}
     <div className="invite-card relative rounded-[2rem] px-6 sm:px-10 pt-16 pb-12 overflow-hidden">

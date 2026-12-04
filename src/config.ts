@@ -9,7 +9,7 @@ export const WEDDING = {
   groomFullName: 'Yasitha De Silva',
 
   brideParents: 'Chamali & Palitha Liyanage',
-  groomParents: 'Badra & U. R. De Silva',
+  groomParents: 'Badra & Udaya De Silva',
 
   eventName: 'Poruwa Ceremony',
   eventTime: 'at the auspicious time',
