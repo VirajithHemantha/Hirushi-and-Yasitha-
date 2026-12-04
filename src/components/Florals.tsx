@@ -91,27 +91,31 @@ export const Butterfly: React.FC<{ className?: string; style?: React.CSSProperti
   );
 };
 
-/** Butterflies drifting across the whole invitation. */
-export const Butterflies: React.FC<{ count?: number }> = ({ count = 7 }) => (
+/** Butterflies flying across the screen over the whole invitation. */
+export const Butterflies: React.FC<{ count?: number }> = ({ count = 8 }) => (
   <div className="butterflies pointer-events-none fixed inset-0 z-[4] overflow-hidden" aria-hidden="true">
-    {Array.from({ length: count }).map((_, i) => (
-      <div
-        key={i}
-        className="butterfly-flight"
-        style={{
-          left: `${(i * 41 + 8) % 92}%`,
-          top: `${(i * 29 + 12) % 85}%`,
-          animationDelay: `${-i * 3.1}s`,
-          animationDuration: `${16 + (i % 4) * 4}s`,
-        }}
-      >
-        <Butterfly
-          tone={i % 2 ? 'rose' : 'gold'}
-          className="w-6 sm:w-8"
-          style={{ ['--flap' as string]: `${0.35 + (i % 3) * 0.08}s` }}
-        />
-      </div>
-    ))}
+    {Array.from({ length: count }).map((_, i) => {
+      const duration = 14 + (i % 4) * 4;
+      return (
+        <div
+          key={i}
+          className={`butterfly-flight ${i % 2 ? 'bf-rtl' : 'bf-ltr'}`}
+          style={{
+            top: `${(i * 23 + 8) % 85}%`,
+            animationDuration: `${duration}s`,
+            animationDelay: `${-((i * 5.3) % duration)}s`,
+          }}
+        >
+          <div className="bf-wave" style={{ animationDuration: `${2.6 + (i % 3) * 0.7}s` }}>
+            <Butterfly
+              tone={i % 2 ? 'rose' : 'gold'}
+              className="w-6 sm:w-8"
+              style={{ ['--flap' as string]: `${0.22 + (i % 3) * 0.05}s` }}
+            />
+          </div>
+        </div>
+      );
+    })}
   </div>
 );
 
@@ -233,7 +237,7 @@ export const Petals: React.FC = () => (
 export const OrnateCard: React.FC<{ children: React.ReactNode; className?: string; florals?: boolean }> = ({
   children,
   className = '',
-  florals = true,
+  florals = false,
 }) => (
   <motion.div
     initial={{ opacity: 0, y: 30 }}
@@ -244,7 +248,6 @@ export const OrnateCard: React.FC<{ children: React.ReactNode; className?: strin
   >
     {florals && (
       <>
-        <FloralCluster className="absolute -top-8 -left-7 w-20 sm:w-24 z-20" />
         <Butterfly tone="rose" className="absolute -top-5 right-6 w-8 sm:w-10 z-20 bf-hover" />
       </>
     )}

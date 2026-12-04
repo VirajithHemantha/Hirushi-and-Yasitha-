@@ -6,7 +6,7 @@ import { CoupleSection } from './CoupleSection';
 import { CountdownAndVenue } from './CountdownAndVenue';
 import { RSVPForm } from './RSVPForm';
 import { BestWishes } from './BestWishes';
-import { Bouquet, Butterflies, FloralSide, GoldDivider, LogoSeal, Petals, Sparkles } from './Florals';
+import { Bouquet, Butterflies, GoldDivider, LogoSeal, Petals, Sparkles } from './Florals';
 import { WEDDING } from '../config';
 
 interface InvitationContentProps {
@@ -30,8 +30,6 @@ export function InvitationContent({ active, guestName, isMusicPlaying, onToggleM
 
       <Butterflies />
 
-      {/* Rose border down the left side on large screens */}
-      <FloralSide className="side-floral left-0 hidden xl:block" />
 
       {WEDDING.musicUrl && (
         <button

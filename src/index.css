@@ -151,17 +151,32 @@ img { max-width: 100%; height: auto; }
 }
 .butterfly-flight {
   position: absolute;
-  opacity: 0.85;
-  animation-name: bf-drift;
+  left: 0;
+  opacity: 0.9;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.bf-ltr { animation-name: bf-fly-ltr; }
+.bf-rtl { animation-name: bf-fly-rtl; }
+.bf-rtl > .bf-wave > svg { transform: scaleX(-1); }
+@keyframes bf-fly-ltr {
+  from { transform: translateX(-12vw) rotate(8deg); }
+  to   { transform: translateX(112vw) rotate(8deg); }
+}
+@keyframes bf-fly-rtl {
+  from { transform: translateX(112vw) rotate(-8deg); }
+  to   { transform: translateX(-12vw) rotate(-8deg); }
+}
+.bf-wave {
+  animation-name: bf-wave;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
-@keyframes bf-drift {
-  0%   { transform: translate(0, 0) rotate(-8deg); }
-  25%  { transform: translate(40px, -30px) rotate(10deg); }
-  50%  { transform: translate(90px, 10px) rotate(-4deg); }
-  75%  { transform: translate(35px, 40px) rotate(12deg); }
-  100% { transform: translate(0, 0) rotate(-8deg); }
+@keyframes bf-wave {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-28px); }
+  50% { transform: translateY(6px); }
+  75% { transform: translateY(-14px); }
 }
 .bf-hover { animation: float 5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
