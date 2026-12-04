@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
-import { FloralTop, Bouquet, GoldDivider, GoldCorner, Sparkles, Logo, Butterfly } from './Florals';
+import { FloralTop, GoldDivider, GoldCorner, Sparkles, Logo, Butterfly } from './Florals';
 import { WEDDING } from '../config';
 
 const fade = (delay: number) => ({
@@ -21,14 +21,10 @@ export const Hero: React.FC = () => (
   >
     <Sparkles count={22} />
 
-    {/* Roses: top-left and bottom-right only */}
+    {/* Roses: top-left only */}
     <motion.div initial={{ opacity: 0, x: -40, y: -40 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 1.4 }}
       className="absolute top-0 left-0 z-20">
       <FloralTop className="w-24 sm:w-44 lg:w-56" />
-    </motion.div>
-    <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.4, delay: 0.3 }}
-      className="absolute bottom-0 right-0 z-20">
-      <Bouquet flip className="w-20 sm:w-36 lg:w-48" />
     </motion.div>
 
     {/* Butterflies in the empty corners */}
