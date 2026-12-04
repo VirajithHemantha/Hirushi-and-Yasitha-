@@ -179,7 +179,3 @@ img { max-width: 100%; height: auto; }
   75% { transform: translateY(-14px); }
 }
 .bf-hover { animation: float 5s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .butterflies { display: none; }
-  .bf-wing, .bf-hover { animation: none; }
-}
